@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 使用教學</title>
+<style>
+body { font-family: var(--font-sans, Arial, sans-serif); line-height: 1.6; margin: 20px; color: var(--color-text-primary); background: transparent; }
+h2 { font-size: 20px; font-weight: 500; margin-bottom: 8px; }
+h3 { font-size: 16px; font-weight: 500; margin: 24px 0 8px; }
+p { font-size: 14px; color: var(--color-text-secondary); margin: 4px 0 8px; }
+
+.command-box {
+  background: var(--color-background-secondary, #f4f4f4);
+  border: 1px solid var(--color-border-tertiary, #ddd);
+  border-radius: 8px;
+  padding: 12px 14px;
+  position: relative;
+}
+
+code {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.var-panel {
+  display: none;
+  border-top: 1px solid var(--color-border-tertiary, #ddd);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.var-panel.open { display: block; }
+
+.var-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.var-row label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  min-width: 120px;
+  flex-shrink: 0;
+}
+.var-row input {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border-secondary, #ccc);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: var(--font-mono, monospace);
+  background: var(--color-background-primary, #fff);
+  color: var(--color-text-primary);
+  outline: none;
+}
+.var-row input:focus { border-color: #378ADD; }
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.copy-btn {
+  cursor: pointer;
+  background: #378ADD;
+  color: #fff;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+.copy-btn:hover { background: #185FA5; }
+.copy-btn.success { background: #3B6D11; }
+.toggle-btn {
+  cursor: pointer;
+  background: var(--color-background-primary, #fff);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border-secondary, #ccc);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+.toggle-btn:hover { background: var(--color-background-secondary, #f4f4f4); }
+</style>
+</head>
+<body>
+
+<h2>GitHub 基本教學</h2>
+
+<h3>1. 設定 Git</h3>
+<div class="command-box" data-vars='[{"key":"USERNAME","label":"GitHub 使用者名稱"},{"key":"EMAIL","label":"GitHub 註冊 Email"}]' data-template="git config --global user.name &quot;{{USERNAME}}&quot;\ngit config --global user.email &quot;{{EMAIL}}&quot;">
+  <code class="preview">git config --global user.name "你的GitHub使用者名稱"<br>git config --global user.email "你的GitHub註冊Email"</code>
+  <div class="var-panel">
+    <!-- inputs injected here -->
+  </div>
+  <div class="btn-row" style="margin-top:10px">
+    <button class="toggle-btn">✏️ 填入變數後複製</button>
+    <button class="copy-btn" style="display:none">複製</button>
+  </div>
+</div>
+
+<h3>2. 建立 GitHub 儲存庫</h3>
+<p>在 GitHub 網站上建立新儲存庫，然後執行以下指令：</p>
+<div class="command-box" data-vars='[{"key":"ACCOUNT","label":"GitHub 帳號"},{"key":"REPO","label":"專案名稱"}]' data-template="git init\ngit add .\ngit commit -m &quot;Initial commit&quot;\ngit remote add origin https://github.com/{{ACCOUNT}}/{{REPO}}.git\ngit push -u origin main">
+  <code class="preview">git init<br>git add .<br>git commit -m "Initial commit"<br>git remote add origin https://github.com/你的GitHub帳號/你的專案名稱.git<br>git push -u origin main</code>
+  <div class="var-panel"></div>
+  <div class="btn-row" style="margin-top:10px">
+    <button class="toggle-btn">✏️ 填入變數後複製</button>
+    <button class="copy-btn" style="display:none">複製</button>
+  </div>
+</div>
+
+<h3>3. 下載 GitHub 專案</h3>
+<div class="command-box" data-vars='[{"key":"USER","label":"使用者名稱"},{"key":"REPO","label":"專案名稱"}]' data-template="git clone https://github.com/{{USER}}/{{REPO}}.git">
+  <code class="preview">git clone https://github.com/使用者名稱/專案名稱.git</code>
+  <div class="var-panel"></div>
+  <div class="btn-row" style="margin-top:10px">
+    <button class="toggle-btn">✏️ 填入變數後複製</button>
+    <button class="copy-btn" style="display:none">複製</button>
+  </div>
+</div>
+
+<h3>4. 更新與推送變更</h3>
+<div class="command-box" data-vars='[{"key":"MESSAGE","label":"Commit 說明訊息"}]' data-template="git pull origin main\ngit add .\ngit commit -m &quot;{{MESSAGE}}&quot;\ngit push origin main">
+  <code class="preview">git pull origin main<br>git add .<br>git commit -m "更新說明"<br>git push origin main</code>
+  <div class="var-panel"></div>
+  <div class="btn-row" style="margin-top:10px">
+    <button class="toggle-btn">✏️ 填入變數後複製</button>
+    <button class="copy-btn" style="display:none">複製</button>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.command-box').forEach(box => {
+  const vars = JSON.parse(box.dataset.vars || '[]');
+  const template = box.dataset.template || '';
+  const panel = box.querySelector('.var-panel');
+  const toggleBtn = box.querySelector('.toggle-btn');
+  const copyBtn = box.querySelector('.copy-btn');
+  const preview = box.querySelector('.preview');
+
+  vars.forEach(v => {
+    const row = document.createElement('div');
+    row.className = 'var-row';
+    row.innerHTML = `<label>${v.label}：</label><input type="text" placeholder="請輸入 ${v.label}" data-key="${v.key}">`;
+    panel.appendChild(row);
+  });
+
+  function getResolved() {
+    let result = template
+      .replace(/&quot;/g, '"')
+      .replace(/\\n/g, '\n');
+    panel.querySelectorAll('input').forEach(inp => {
+      const val = inp.value.trim() || ('你的' + inp.placeholder.replace('請輸入 ', ''));
+      result = result.replaceAll(`{{${inp.dataset.key}}}`, val);
+    });
+    return result;
+  }
+
+  function updatePreview() {
+    const lines = getResolved().split('\n');
+    preview.innerHTML = lines.map(l => {
+      const safe = l.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return `<span>${safe}</span>`;
+    }).join('<br>');
+  }
+
+  panel.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', updatePreview);
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    const isOpen = panel.classList.toggle('open');
+    toggleBtn.textContent = isOpen ? '✕ 收起' : '✏️ 填入變數後複製';
+    copyBtn.style.display = isOpen ? 'inline-block' : 'none';
+  });
+
+  copyBtn.addEventListener('click', () => {
+    const text = getResolved();
+    navigator.clipboard.writeText(text).then(() => {
+      copyBtn.textContent = '✅ 已複製';
+      copyBtn.classList.add('success');
+      setTimeout(() => {
+        copyBtn.textContent = '複製';
+        copyBtn.classList.remove('success');
+      }, 1800);
+    });
+  });
+});
+</script>
+</body>
+</html>
